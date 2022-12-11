@@ -88,8 +88,10 @@ listen_addresses = '*'
 /etc/postgresql/15/main/pg_hba.conf:
 
 ```
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
 # tailscale
-host   all              all             100.64.0.0/10           md5
+host    all             all             100.64.0.0/10           md5
 ```
 
 ---
