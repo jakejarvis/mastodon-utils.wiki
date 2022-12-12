@@ -1,5 +1,5 @@
 - https://docs.joinmastodon.org/admin/optional/elasticsearch/
-- 
+- https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-elasticsearch-on-ubuntu-20-04
 
 ## Install
 
@@ -10,7 +10,7 @@ curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | gpg --dearmor -o
 echo "deb [signed-by=/usr/share/keyrings/elastic.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" | tee -a /etc/apt/sources.list.d/elastic-7.x.list
 
 apt update
-apt install elasticsearch
+apt install openjdk-17-jre-headless elasticsearch
 
 # configure as shown below
 
@@ -37,6 +37,7 @@ ES_PORT=9200
 /etc/elasticsearch/jvm.options:
 
 ```
+# conservative reserve for 8GB of RAM
 -Xms1g
 -Xmx1g
 ```
