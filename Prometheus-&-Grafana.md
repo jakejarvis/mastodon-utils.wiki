@@ -326,6 +326,9 @@ default_theme = dark
 disable_login = true
 disable_login_form = true
 
+[auth.anonymous]
+hide_version = true
+
 [auth.grafana_com]
 enabled = true
 allow_sign_up = false
