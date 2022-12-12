@@ -51,4 +51,7 @@ path.data: /var/lib/elasticsearch
 path.logs: /var/log/elasticsearch
 network.host: localhost
 http.port: 9200
+
+# shuts up constant warning logs about security (N/A because of strict firewall)
+xpack.security.enabled: false
 ```
