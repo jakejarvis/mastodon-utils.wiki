@@ -1,5 +1,6 @@
 - https://docs.joinmastodon.org/admin/optional/elasticsearch/
 - https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-elasticsearch-on-ubuntu-20-04
+- memory usage: https://www.elastic.co/guide/en/elasticsearch/reference/7.17/advanced-configuration.html#set-jvm-heap-size
 
 ## Install
 
