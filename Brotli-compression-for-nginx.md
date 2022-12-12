@@ -46,6 +46,8 @@ nginx site config: ([ref](https://github.com/google/ngx_brotli#sample-configurat
 server {
   # ...
 
+  # note: keep gzip config as fallback
+
   brotli on;
   brotli_comp_level 4;
   brotli_static on;
