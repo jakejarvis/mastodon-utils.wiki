@@ -1,3 +1,9 @@
+personal notes:
+- grafana.pipe.fail is now tunneled through `cloudflared`, not nginx
+- logins are via grafana.com oauth: https://grafana.com/orgs/xxxxxx/oauth2/clients
+
+---
+
 - https://grafana.pipe.fail/public-dashboards/b5ca7a7c8e844f90b0973d2ab02bad0a
 - https://ipng.ch/s/articles/2022/11/27/mastodon-3.html
 - https://ourcodeworld.com/articles/read/1686/how-to-install-prometheus-node-exporter-on-ubuntu-2004
@@ -321,10 +327,10 @@ disable_login_form = true
 [auth.grafana_com]
 enabled = true
 allow_sign_up = false
-client_id =
-client_secret =
+client_id = XXXXXX
+client_secret = XXXXXX
 scopes = user:email
-allowed_organizations =
+allowed_organizations = XXXXXX
 
 [metrics]
 enabled = false
