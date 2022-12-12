@@ -1,1 +1,53 @@
-WIP
+- https://docs.joinmastodon.org/admin/optional/elasticsearch/
+- 
+
+## Install
+
+ElasticSearch 8.x was a huge headache — stick with 7.x.
+
+```bash
+curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | gpg --dearmor -o /usr/share/keyrings/elastic.gpg
+echo "deb [signed-by=/usr/share/keyrings/elastic.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" | tee -a /etc/apt/sources.list.d/elastic-7.x.list
+
+apt update
+apt install elasticsearch
+
+# configure as shown below
+
+systemctl daemon-reload
+systemctl enable --now elasticsearch
+systemctl restart mastodon-web mastodon-sidekiq
+
+cd /home/mastodon/live
+sudo -u mastodon RAILS_ENV=production bin/tootctl search deploy
+```
+
+## Config
+
+/home/mastodon/live/.env.production:
+
+```sh
+ES_ENABLED=true
+ES_HOST=localhost
+ES_PORT=9200
+```
+
+---
+
+/etc/elasticsearch/jvm.options:
+
+```
+-Xms1g
+-Xmx1g
+```
+
+---
+
+/etc/elasticsearch/elasticsearch.yml:
+
+```yml
+path.data: /var/lib/elasticsearch
+path.logs: /var/log/elasticsearch
+network.host: localhost
+http.port: 9200
+```
