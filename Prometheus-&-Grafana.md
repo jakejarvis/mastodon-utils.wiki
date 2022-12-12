@@ -1,5 +1,5 @@
 personal notes:
-- grafana.pipe.fail is now tunneled through `cloudflared`, not nginx
+- [grafana.pipe.fail](https://grafana.pipe.fail) is now tunneled through `cloudflared`, not nginx
 - logins are via grafana.com oauth: https://grafana.com/orgs/xxxxxx/oauth2/clients
 
 ---
