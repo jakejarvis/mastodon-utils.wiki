@@ -1,4 +1,5 @@
 personal notes:
+- [fediverse.jarv.is/dashboard](https://fediverse.jarv.is/dashboard) redirects to the public dashboard ([experimental Grafana feature](https://grafana.com/docs/grafana/latest/dashboards/dashboard-public/))
 - [grafana.pipe.fail](https://grafana.pipe.fail) is now tunneled through `cloudflared`, not nginx
 - logins are via grafana.com oauth: https://grafana.com/orgs/xxxxxx/oauth2/clients
 
