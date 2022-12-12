@@ -34,7 +34,7 @@ ES_PORT=9200
 
 ---
 
-/etc/elasticsearch/jvm.options:
+/etc/elasticsearch/jvm.options.d/heap-size.options:
 
 ```
 # conservative reserve for 8GB of RAM
@@ -49,7 +49,6 @@ ES_PORT=9200
 ```yml
 path.data: /var/lib/elasticsearch
 path.logs: /var/log/elasticsearch
-network.host: localhost
 http.port: 9200
 
 # shuts up constant warning logs about security (N/A because of strict firewall)
