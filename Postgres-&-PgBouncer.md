@@ -64,7 +64,7 @@ default_pool_size = 20
 
 /etc/pgbouncer/userlist.txt:
 
-generate md5 hash of postgres passwords with `echo -n "pass" | md5sum`
+generate md5 hash of postgres "password + username" with `echo -n "passwordusername" | md5sum`
 
 ```
 "mastodon" "md5xxxxxxxx"
