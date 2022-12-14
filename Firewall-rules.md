@@ -12,6 +12,6 @@ see [`default.conf`](https://github.com/jakejarvis/mastodon-scripts/blob/main/et
 
 ## Linode firewall
 
-First line of defense (UFW is still lightly configured)
+First line of defense (iptables are still lightly configured)
 
 ![](https://user-images.githubusercontent.com/1703673/207163672-570d56ca-592d-4078-bef6-0ff5a52849bc.png)
