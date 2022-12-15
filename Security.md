@@ -8,7 +8,7 @@ Blocks direct requests to IP address which causes noise in logs.
 openssl req -x509 -newkey rsa:4096 -nodes -sha256 -keyout /etc/ssl/private/ssl-cert-snakeoil.key -out /etc/ssl/certs/ssl-cert-snakeoil.pem -days 3650 -subj "/CN=localhost"
 ```
 
-see [`default.conf`](https://github.com/jakejarvis/mastodon-scripts/blob/main/etc/nginx/sites-available/default.conf)
+see [`default.conf`](https://github.com/jakejarvis/mastodon-utils/blob/main/etc/nginx/sites-available/default.conf)
 
 ## Linode firewall
 
