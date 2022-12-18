@@ -1,3 +1,5 @@
+## Brotli compression
+
 - https://github.com/google/ngx_brotli
 - https://www.atlantic.net/dedicated-server-hosting/how-to-install-brotli-module-for-nginx-on-ubuntu-20-04/
 - https://linuxhint.com/enable-brotli-compression-nginx/
