@@ -1,6 +1,6 @@
 ## Media cleanup
 
-- Runs at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
+- Runs [`weekly_cleanup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/weekly_cleanup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
 
 ```
 0 3 * * 0  bash -c "/home/mastodon/utils/scripts/weekly_cleanup.sh >> /home/mastodon/logs/cron.log 2>&1"
@@ -8,7 +8,7 @@
 
 ## Backups
 
-- Runs at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_1
+- Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_1
 
 ```
 0 3 * * 1  bash -c "/home/mastodon/utils/scripts/backup.sh >> /home/mastodon/logs/cron.log 2>&1"
