@@ -1,7 +1,7 @@
 personal notes:
-- [grafana.fediverse.jarv.is](https://grafana.fediverse.jarv.is) redirects to the public dashboard
+- public dashboard: https://fediverse.jarv.is/grafana/public-dashboards/b5ca7a7c8e844f90b0973d2ab02bad0a
   - this is an [experimental Grafana feature](https://grafana.com/docs/grafana/latest/dashboards/dashboard-public/): see `[feature_toggles]` in `grafana.ini` below
-- Grafana frontend is now tunneled through `cloudflared`, not nginx
+- Grafana frontend is reverse proxied through nginx from a subdirectory
 - logins are via grafana.com oauth: get tokens at https://grafana.com/orgs/ORGNAME/oauth2/clients
 
 ---
