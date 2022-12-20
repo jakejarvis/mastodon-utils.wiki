@@ -346,3 +346,82 @@ max_connections = 10
 [feature_toggles]
 publicDashboards = true
 ```
+
+## nginx reverse proxy
+
+Grafana under a subfolder:
+
+/etc/grafana/grafana.ini:
+
+```ini
+[server]
+root_url = https://fediverse.jarv.is/grafana/
+serve_from_sub_path = true
+```
+
+/etc/nginx/sites-available/mastodon.conf:
+
+```
+map $http_upgrade $connection_upgrade {
+	default upgrade;
+	''      close;
+}
+
+upstream grafana {
+	server 127.0.0.1:3003 fail_timeout=0;
+}
+
+# ...
+
+server {
+	listen [::]:443 http2 ssl ipv6only=on;
+	listen 443 http2 ssl;
+
+	server_name fediverse.jarv.is;
+
+	# ...
+
+	location /grafana/ {
+		rewrite  ^/grafana/(.*)  /$1 break;
+
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_set_header Proxy "";
+
+		proxy_pass http://grafana;
+		proxy_buffering on;
+		proxy_redirect off;
+
+		add_header Strict-Transport-Security "max-age=63072000" always;
+		add_header Via "1.1 $proxy_host" always;
+
+		tcp_nodelay on;
+	}
+
+	location /grafana/api/live/ {
+		rewrite  ^/grafana/(.*)  /$1 break;
+
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_set_header Proxy "";
+
+		proxy_pass http://grafana;
+		proxy_buffering off;
+		proxy_redirect off;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
+
+		add_header Strict-Transport-Security "max-age=63072000" always;
+		add_header Via "1.1 $proxy_host" always;
+
+		tcp_nodelay on;
+	}
+
+	# ...
+}
+```
