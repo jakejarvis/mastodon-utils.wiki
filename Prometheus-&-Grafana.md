@@ -349,7 +349,7 @@ publicDashboards = true
 
 ## nginx reverse proxy
 
-Grafana under a subfolder:
+Grafana under a subfolder: https://grafana.com/tutorials/run-grafana-behind-a-proxy/#configure-nginx
 
 /etc/grafana/grafana.ini:
 
