@@ -58,7 +58,7 @@ sudo ./aws/install
 aws --version
 ```
 
-#### Configure [`aws-cli`]
+#### Configure `aws-cli`
 
 You can use the same access key and secret from the ones you used in `.env.production` above.
 
