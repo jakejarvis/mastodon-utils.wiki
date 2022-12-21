@@ -28,7 +28,7 @@ Configuring your bucket so files are readable publicly (but only writable by Mas
 
 #### `/home/mastodon/live/.env.production`
 
-For AWS, most defaults are fine — `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` should be all you need. You also need to set `S3_REGION` (not listed below).
+For AWS, most defaults are fine — `S3_BUCKET`, `S3_HOSTNAME`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` should be all you need. You also need to set `S3_REGION` (not listed below).
 
 This is my config for [Linode Object Storage](https://www.linode.com/products/object-storage/), which needs a few extra vars:
 
