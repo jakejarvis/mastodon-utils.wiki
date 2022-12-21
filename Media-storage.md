@@ -45,7 +45,7 @@ AWS_SECRET_ACCESS_KEY=
 
 The following only applies if you currently have a Mastodon instance up-and-running and are only migrating to S3 now.
 
-You should **definitely** set up everything above before starting a fresh Mastodon server for the first time — migrating existing media has many points of failure. But we don't always do what we should...
+You should **definitely** set up everything above before starting a fresh Mastodon server for the first time — migrating existing media has many points of failure. But we (I) don't always do what we (I) should...
 
 > ⚠️ Again, stop your server first (`systemctl stop mastodon-*`) so you don't end up with duplicate and/or missing files!
 
