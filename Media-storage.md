@@ -80,7 +80,7 @@ aws s3 ls --profile=linode --endpoint=https://us-east-1.linodeobjects.com
 
 Until now, media has been saved go `/home/mastodon/live/public/system` — we need to move that entire folder to the root of the new bucket.
 
-Depending on how long since your server went online, this may take a looooong time.
+Depending on how long since your server has been online, this may take a looooong time.
 
 ```bash
 # it's a good idea to delete old media from the local filesystem first
