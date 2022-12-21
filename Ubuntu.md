@@ -5,20 +5,20 @@
 
 ---
 
-/etc/security/limits.conf:
+#### /etc/security/limits.conf:
 
 ```
 *  soft  cpu  nofile  1048576
 *  hard  cpu  nofile  1048576
 ```
 
-/etc/pam.d/common-session:
+#### /etc/pam.d/common-session:
 
 ```
 session required	pam_limits.so
 ```
 
-/etc/pam.d/common-session-noninteractive:
+#### /etc/pam.d/common-session-noninteractive:
 
 ```
 session required	pam_limits.so
