@@ -1,8 +1,8 @@
 ## Options
 
 - [Brand-name AWS S3](https://aws.amazon.com/s3/pricing/)
-- [Linode](https://www.linode.com/products/object-storage/) (what I use — good company & great price!)
-- [DigitalOcean](https://docs.digitalocean.com/products/spaces/details/pricing/) (also a good company & great price)
+- [Linode](https://www.linode.com/products/object-storage/) (what I use — great company & simple pricing!)
+- [DigitalOcean](https://docs.digitalocean.com/products/spaces/details/pricing/) (also great company & simple pricing)
 - [Vultr](https://www.vultr.com/products/object-storage/#pricing)
 - [Cloudflare R2](https://www.cloudflare.com/products/r2/)
 - [Backblaze B2](https://www.backblaze.com/b2/cloud-storage-pricing.html)
