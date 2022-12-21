@@ -40,7 +40,7 @@ systemctl status redis-exporter.service
 
 ## Config
 
-#### /home/mastodon/live/.env.production:
+#### `/home/mastodon/live/.env.production
 
 ```sh
 STATSD_ADDR=localhost:9125
@@ -48,7 +48,7 @@ STATSD_ADDR=localhost:9125
 
 ---
 
-#### /etc/prometheus/prometheus.yml:
+#### `/etc/prometheus/prometheus.yml`
 
 ```yml
 global:
@@ -135,7 +135,7 @@ scrape_configs:
 
 ---
 
-#### /etc/prometheus/json-config.yml:
+#### `/etc/prometheus/json-config.yml`
 
 ```yml
 modules:
@@ -170,7 +170,7 @@ modules:
 
 ---
 
-#### /etc/prometheus/statsd-mapping.yml:
+#### `/etc/prometheus/statsd-mapping.yml`
 
 ```yml
 ## Prometheus Statsd Exporter mapping for Mastodon 4.0+
@@ -272,7 +272,7 @@ mappings:
 
 ---
 
-#### (example) /etc/systemd/system/redis-exporter.service:
+#### (example) `/etc/systemd/system/redis-exporter.service`
 
 ```
 [Unit]
@@ -293,7 +293,7 @@ WantedBy=multi-user.target
 
 ---
 
-#### /etc/grafana/grafana.ini:
+#### `/etc/grafana/grafana.ini`
 
 ```ini
 [server]
@@ -367,7 +367,7 @@ publicDashboards = true
 
 Grafana under a subfolder: https://grafana.com/tutorials/run-grafana-behind-a-proxy/#configure-nginx
 
-#### /etc/nginx/sites-available/mastodon.conf:
+#### `/etc/nginx/sites-available/mastodon.conf`
 
 ```
 map $http_upgrade $connection_upgrade {
