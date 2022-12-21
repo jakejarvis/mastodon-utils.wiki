@@ -361,6 +361,9 @@ max_connections = 10
 
 [feature_toggles]
 publicDashboards = true
+
+[date_formats]
+default_timezone = America/New_York
 ```
 
 ## nginx reverse proxy
