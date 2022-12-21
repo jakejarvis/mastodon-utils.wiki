@@ -7,7 +7,7 @@
 
 ### Installation
 
-#### Add `deb-src` to /etc/apt/sources.list.d/nginx.list:
+Add `deb-src` to `/etc/apt/sources.list.d/nginx.list`:
 
 ```
 deb [arch=amd64 signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu/ focal nginx
