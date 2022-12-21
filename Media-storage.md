@@ -41,9 +41,9 @@ AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
 ```
 
-## Migration
+## Migration (if this isn't a fresh instance)
 
-You should **definitely** do this before starting to use a new Mastodon server — migrating everything is a pain. But we don't always do what we should do...
+You should **definitely** set up everything above before starting new Mastodon server for the first time — migrating existing media has a lot of points of failure. But we don't always do what we should do...
 
 > ⚠️ Again, stop your server first (`systemctl stop mastodon-*`) so you don't end up with duplicate and/or missing files!
 
