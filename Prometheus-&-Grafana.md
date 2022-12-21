@@ -1,7 +1,7 @@
 personal notes:
 - public dashboard: https://fediverse.jarv.is/grafana/public-dashboards/b5ca7a7c8e844f90b0973d2ab02bad0a
   - this is an [experimental Grafana feature](https://grafana.com/docs/grafana/latest/dashboards/dashboard-public/): see `[feature_toggles]` in `grafana.ini` [below](#etcgrafanagrafanaini)
-- Grafana frontend is reverse proxied through nginx from a subdirectory ([https://fediverse.jarv.is/grafana/](https://fediverse.jarv.is/grafana/)) — see [below](#nginx-reverse-proxy)
+- Grafana frontend is reverse proxied through nginx from a subdirectory ([https://fediverse.jarv.is/grafana/](https://fediverse.jarv.is/grafana/)) — see `sites-available/mastodon.conf` [below](#nginx-reverse-proxy)
 - logins are via grafana.com OAuth: get tokens at https://grafana.com/orgs/ORGNAME/oauth2/clients
 
 ---
