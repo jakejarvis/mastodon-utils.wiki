@@ -41,9 +41,11 @@ AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
 ```
 
-## Migration (if this isn't a fresh instance)
+## Migration
 
-You should **definitely** set up everything above before starting new Mastodon server for the first time — migrating existing media has a lot of points of failure. But we don't always do what we should do...
+The following only applies if you currently have a Mastodon instance up-and-running and are only migrating to S3 now.
+
+You should **definitely** set up everything above before starting a fresh Mastodon server for the first time — migrating existing media has many points of failure. But we don't always do what we should...
 
 > ⚠️ Again, stop your server first (`systemctl stop mastodon-*`) so you don't end up with duplicate and/or missing files!
 
@@ -97,4 +99,13 @@ This is for peace of mind, but optional. If anything minor went wrong, Mastodon 
 cd /home/mastodon/live
 RAILS_ENV=production ./bin/tootctl media remove-orphans --fix-permissions
 RAILS_ENV=production ./bin/tootctl media usage
+```
+
+#### Delete local files
+
+***ONLY ONCE YOU'RE SURE EVERYTHING IS WHERE IT SHOULD BE, AND NEW MEDIA ISN'T STILL BEING SAVED HERE!***
+
+```bash
+cd /home/mastodon/live
+rm -rf ./public/system
 ```
