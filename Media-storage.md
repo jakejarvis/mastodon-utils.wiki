@@ -20,7 +20,7 @@
 
 ## Notes
 
-Configuring your bucket so it's accessible publically (but only writable by Mastodon) is wildly different for every provider (some have a checkbox, some need a whole ACL). Make sure you check out their docs before you start using the new bucket.
+Configuring your bucket so files are readable publicly (but only writable by Mastodon) is wildly different for every provider (some have a checkbox, some need a whole ACL). Make sure you check out their docs before you start using the new bucket.
 
 ## Config
 
