@@ -40,7 +40,7 @@ systemctl status redis-exporter.service
 
 ## Config
 
-#### `/home/mastodon/live/.env.production
+#### `/home/mastodon/live/.env.production`
 
 ```sh
 STATSD_ADDR=localhost:9125
