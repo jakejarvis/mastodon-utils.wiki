@@ -25,7 +25,7 @@ sudo -u mastodon RAILS_ENV=production bin/tootctl search deploy
 
 ## Config
 
-/home/mastodon/live/.env.production:
+#### `/home/mastodon/live/.env.production`
 
 ```sh
 ES_ENABLED=true
@@ -35,7 +35,7 @@ ES_PORT=9200
 
 ---
 
-/etc/elasticsearch/jvm.options.d/heap-size.options:
+#### `/etc/elasticsearch/jvm.options.d/heap-size.options`
 
 ```
 # conservative reserve for 8GB of RAM
@@ -45,7 +45,7 @@ ES_PORT=9200
 
 ---
 
-/etc/elasticsearch/elasticsearch.yml:
+#### `/etc/elasticsearch/elasticsearch.yml`
 
 ```yml
 path.data: /var/lib/elasticsearch
