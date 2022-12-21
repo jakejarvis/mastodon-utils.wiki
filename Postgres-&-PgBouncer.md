@@ -56,7 +56,7 @@ RAILS_ENV=production DB_PORT=5432 bundle exec rails db:migrate
 
 #### Config
 
-.env.production:
+##### .env.production:
 
 ```sh
 DB_HOST=localhost
@@ -72,7 +72,7 @@ PREPARED_STATEMENTS=false
 
 ---
 
-/etc/pgbouncer/pgbouncer.ini:
+##### /etc/pgbouncer/pgbouncer.ini:
 
 ```ini
 [databases]
@@ -91,7 +91,7 @@ default_pool_size = 20
 
 ---
 
-/etc/pgbouncer/userlist.txt:
+##### /etc/pgbouncer/userlist.txt:
 
 generate md5 hash of postgres "password + username" with `echo -n "passwordusername" | md5sum`
 
@@ -106,7 +106,7 @@ Connect directly to Postgres (default port: 5432), ***not via PgBouncer!***
 
 ---
 
-/etc/postgresql/15/main/postgres.conf
+##### /etc/postgresql/15/main/postgres.conf
 
 ```
 listen_addresses = '*'
@@ -114,7 +114,7 @@ listen_addresses = '*'
 
 ---
 
-/etc/postgresql/15/main/pg_hba.conf:
+##### /etc/postgresql/15/main/pg_hba.conf:
 
 ```
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
