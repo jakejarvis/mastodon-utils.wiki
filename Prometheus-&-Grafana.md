@@ -1,8 +1,8 @@
 personal notes:
 - public dashboard: https://fediverse.jarv.is/grafana/public-dashboards/b5ca7a7c8e844f90b0973d2ab02bad0a
   - this is an [experimental Grafana feature](https://grafana.com/docs/grafana/latest/dashboards/dashboard-public/): see `[feature_toggles]` in `grafana.ini` below
-- Grafana frontend is reverse proxied through nginx from a subdirectory
-- logins are via grafana.com oauth: get tokens at https://grafana.com/orgs/ORGNAME/oauth2/clients
+- Grafana frontend is reverse proxied through nginx from a subdirectory ([https://fediverse.jarv.is/grafana/](https://fediverse.jarv.is/grafana/))
+- logins are via grafana.com OAuth: get tokens at https://grafana.com/orgs/ORGNAME/oauth2/clients
 
 ---
 
@@ -297,9 +297,13 @@ WantedBy=multi-user.target
 
 ```ini
 [server]
-http_addr =
-http_port = 3003
-root_url = https://grafana.pipe.fail
+protocol = http
+http_addr = 127.0.0.1
+http_port = 5100
+domain = fediverse.jarv.is
+enforce_domain = false
+root_url = https://%(domain)s/grafana/
+serve_from_sub_path = true
 
 [analytics]
 reporting_enabled = false
@@ -311,6 +315,9 @@ feedback_links_enabled = false
 disable_initial_admin_creation = true
 disable_gravatar = true
 cookie_secure = true
+x_xss_protection = false
+content_security_policy = true
+content_security_policy_template = """default-src 'none'; script-src 'self' 'unsafe-eval' 'unsafe-inline' 'strict-dynamic' $NONCE; object-src 'none'; font-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data:; base-uri 'self'; frame-ancestors 'none'; connect-src 'self' https://grafana.com wss://$ROOT_PATH; manifest-src 'self'; media-src 'none'; form-action 'self'"""
 
 [snapshots]
 external_enabled = false
@@ -332,10 +339,19 @@ hide_version = true
 [auth.grafana_com]
 enabled = true
 allow_sign_up = false
+scopes = user:email
+# https://grafana.com/orgs/XXXXXX/oauth2/clients
+allowed_organizations = XXXXXX
 client_id = XXXXXX
 client_secret = XXXXXX
-scopes = user:email
-allowed_organizations = XXXXXX
+
+[smtp]
+enabled = true
+host = email-smtp.us-east-1.amazonaws.com:587
+user = XXXXXX
+password = XXXXXX
+from_address = noreply@fediverse.jarv.is
+from_name = Grafana
 
 [metrics]
 enabled = false
@@ -351,14 +367,6 @@ publicDashboards = true
 
 Grafana under a subfolder: https://grafana.com/tutorials/run-grafana-behind-a-proxy/#configure-nginx
 
-/etc/grafana/grafana.ini:
-
-```ini
-[server]
-root_url = https://fediverse.jarv.is/grafana/
-serve_from_sub_path = true
-```
-
 /etc/nginx/sites-available/mastodon.conf:
 
 ```
@@ -368,7 +376,7 @@ map $http_upgrade $connection_upgrade {
 }
 
 upstream grafana {
-	server 127.0.0.1:3003 fail_timeout=0;
+	server 127.0.0.1:5100 fail_timeout=0;
 }
 
 # ...
@@ -393,6 +401,9 @@ server {
 		proxy_pass http://grafana;
 		proxy_buffering on;
 		proxy_redirect off;
+		proxy_http_version 1.1;
+		proxy_set_header Upgrade $http_upgrade;
+		proxy_set_header Connection $connection_upgrade;
 
 		add_header Strict-Transport-Security "max-age=63072000" always;
 		add_header Via "1.1 $proxy_host" always;
