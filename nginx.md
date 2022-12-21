@@ -5,16 +5,14 @@
 - https://linuxhint.com/enable-brotli-compression-nginx/
 - https://www.bowsercache.com/blog/enable-brotli-for-nginx-on-ubuntu-20-04/#install-the-brotli-module-for-nginx
 
----
+### Installation
 
-/etc/apt/sources.list.d/nginx.list:
+#### Add `deb-src` to /etc/apt/sources.list.d/nginx.list:
 
 ```
 deb [arch=amd64 signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu/ focal nginx
 deb-src [arch=amd64 signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu/ focal nginx
 ```
-
----
 
 ```bash
 cd /usr/local/src
@@ -31,18 +29,18 @@ make modules
 cp ./objs/ngx_http_brotli_*.so /usr/lib/nginx/modules/
 ```
 
----
+### Config
 
-/etc/nginx/nginx.conf:
+#### `/etc/nginx/nginx.conf`
 
 ```
 load_module modules/ngx_http_brotli_filter_module.so;
 load_module modules/ngx_http_brotli_static_module.so;
 ```
 
----
+#### nginx site config
 
-nginx site config: ([ref](https://github.com/google/ngx_brotli#sample-configuration))
+[ref](https://github.com/google/ngx_brotli#sample-configuration))
 
 ```
 server {
@@ -63,8 +61,6 @@ server {
   # ...
 }
 ```
-
----
 
 ```bash
 nginx -t
