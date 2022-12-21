@@ -38,9 +38,9 @@ load_module modules/ngx_http_brotli_filter_module.so;
 load_module modules/ngx_http_brotli_static_module.so;
 ```
 
-#### nginx site config
+#### `/etc/nginx/sites-available/mastodon.conf
 
-[ref](https://github.com/google/ngx_brotli#sample-configuration))
+- https://github.com/google/ngx_brotli#sample-configuration
 
 ```
 server {
