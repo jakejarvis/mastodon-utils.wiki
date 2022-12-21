@@ -6,7 +6,7 @@
 - [Vultr](https://www.vultr.com/products/object-storage/#pricing)
 - [Cloudflare R2](https://www.cloudflare.com/products/r2/)
 - [Backblaze B2](https://www.backblaze.com/b2/cloud-storage-pricing.html)
-- [Wasabi](https://wasabi.com/cloud-storage-pricing/) (mixed reviews)
+- [Wasabi](https://wasabi.com/cloud-storage-pricing/) (mixed reviews, especially re: pricing)
 - ...any service with a fully S3 (or MinIO) compatible API
 
 ## References
