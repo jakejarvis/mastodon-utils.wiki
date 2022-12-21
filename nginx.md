@@ -63,6 +63,7 @@ server {
 ```
 
 ```bash
+# test & reload changes:
 nginx -t
 nginx -s reload
 ```
