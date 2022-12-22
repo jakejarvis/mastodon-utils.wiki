@@ -9,7 +9,7 @@
 
 Add `deb-src` to `/etc/apt/sources.list.d/nginx.list`:
 
-```
+```sh
 deb [arch=amd64 signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu/ focal nginx
 deb-src [arch=amd64 signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu/ focal nginx
 ```
@@ -33,7 +33,7 @@ cp ./objs/ngx_http_brotli_*.so /usr/lib/nginx/modules/
 
 #### `/etc/nginx/nginx.conf`
 
-```
+```nginx
 load_module modules/ngx_http_brotli_filter_module.so;
 load_module modules/ngx_http_brotli_static_module.so;
 ```
@@ -42,7 +42,7 @@ load_module modules/ngx_http_brotli_static_module.so;
 
 - https://github.com/google/ngx_brotli#sample-configuration
 
-```
+```nginx
 server {
   # ...
 
