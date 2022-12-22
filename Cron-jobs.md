@@ -2,7 +2,7 @@
 
 - Runs [`weekly_cleanup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/weekly_cleanup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
 
-```
+```sh
 0 3 * * 0  bash -c "/home/mastodon/utils/scripts/weekly_cleanup.sh >> /home/mastodon/logs/cron.log 2>&1"
 ```
 
@@ -10,7 +10,7 @@
 
 - Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_1
 
-```
+```sh
 0 3 * * 1  bash -c "/home/mastodon/utils/scripts/backup.sh >> /home/mastodon/logs/cron.log 2>&1"
 ```
 
@@ -18,6 +18,6 @@
 
 Append a `curl` command to send heartbeat to a [Better Uptime endpoint](https://docs.betteruptime.com/monitoring/monitor-types/cron-and-heartbeat-monitor) (or any other service) **only if the script was successful**:
 
-```
+```sh
 0 3 * * 0  bash -c "(/home/mastodon/utils/scripts/weekly_cleanup.sh >> /home/mastodon/logs/cron.log 2>&1) && curl -X GET 'https://betteruptime.com/api/v1/heartbeat/XXXXXX'"
 ```
