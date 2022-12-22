@@ -108,7 +108,7 @@ Connect directly to Postgres (default port: 5432), ***not via PgBouncer!***
 
 ##### `/etc/postgresql/15/main/postgres.conf`
 
-```
+```ini
 listen_addresses = '*'
 ```
 
@@ -116,7 +116,7 @@ listen_addresses = '*'
 
 ##### `/etc/postgresql/15/main/pg_hba.conf`
 
-```
+```sh
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
 
 # tailscale
