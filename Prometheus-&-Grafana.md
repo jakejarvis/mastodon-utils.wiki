@@ -274,7 +274,7 @@ mappings:
 
 #### (example) `/etc/systemd/system/redis-exporter.service`
 
-```
+```ini
 [Unit]
 Description=Redis Exporter
 Wants=network-online.target
@@ -372,7 +372,7 @@ Grafana under a subfolder: https://grafana.com/tutorials/run-grafana-behind-a-pr
 
 #### `/etc/nginx/sites-available/mastodon.conf`
 
-```
+```nginx
 map $http_upgrade $connection_upgrade {
 	default upgrade;
 	''      close;
