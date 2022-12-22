@@ -33,7 +33,7 @@ server {
 	ssl_reject_handshake on;
 
 	# this obviously is irrelevant, but for some reason *every* nginx site
-	# needs to accept TLS v1.3, or else Mastodon gets stuck on v1.2...
+	# needs to "accept" TLS v1.3, or else Mastodon gets stuck on v1.2...
 	include /etc/letsencrypt/options-ssl-nginx.conf;
 
 	server_name _;
