@@ -1,3 +1,52 @@
+## Direct requests to IP address
+
+Without a default site, requests directly to the IP address (eg. http://1.1.1.1) will still hit the Mastodon backend and cause a lot of noise in logs.
+
+- https://docs.j7k6.org/nginx-default-ssl-site/
+- https://docs.j7k6.org/debian-ssl-snakeoil-certificate/
+
+#### Snakeoil certificate
+
+```bash
+openssl req -x509 -newkey rsa:4096 -nodes -sha256 -keyout /etc/ssl/private/ssl-cert-snakeoil.key -out /etc/ssl/certs/ssl-cert-snakeoil.pem -days 3650 -subj "/CN=localhost"
+```
+
+#### `/etc/nginx/sites-available/default.conf`
+
+This site conf catches all non-Mastodon requests for both http and https. `444` is a [non-standard code for nginx](https://www.nginx.com/nginx-wiki/build/dirhtml/extending/api/http/) to close the connection before even sending a response.
+
+```nginx
+server {
+	listen 80 default_server;
+	listen [::]:80 default_server;
+
+	server_name _;
+	return 444;
+}
+
+server {
+	listen 443 default_server;
+	listen [::]:443 default_server;
+
+	ssl_certificate /etc/ssl/certs/ssl-cert-snakeoil.pem;
+	ssl_certificate_key /etc/ssl/private/ssl-cert-snakeoil.key;
+	ssl_reject_handshake on;
+
+	# this obviously is irrelevant, but for some reason *every* nginx site
+	# needs to accept TLS v1.3, or else Mastodon gets stuck on v1.2...
+	include /etc/letsencrypt/options-ssl-nginx.conf;
+
+	server_name _;
+	return 444;
+}
+```
+
+```bash
+ln -s /etc/nginx/sites-available/default.conf /etc/nginx/sites-enabled/default.conf
+nginx -t
+nginx -s reload
+```
+
 ## Brotli compression
 
 - https://github.com/google/ngx_brotli
