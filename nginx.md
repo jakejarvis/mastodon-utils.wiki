@@ -1,6 +1,6 @@
 ## Direct requests to IP address
 
-Without a default site, requests directly to the IP address (eg. http://1.1.1.1) will still hit the Mastodon backend and cause a lot of noise in logs.
+Without a default site, requests directly to the IP address (eg. http://123.123.123.123) will still hit the Mastodon backend and cause a lot of noise in logs.
 
 - https://docs.j7k6.org/nginx-default-ssl-site/
 - https://docs.j7k6.org/debian-ssl-snakeoil-certificate/
