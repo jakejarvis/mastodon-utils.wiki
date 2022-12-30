@@ -7,7 +7,7 @@
 - [Cloudflare R2](https://www.cloudflare.com/products/r2/)
 - [Backblaze B2](https://www.backblaze.com/b2/cloud-storage-pricing.html)
 - [Exoscale](https://www.exoscale.com/object-storage/)
-- [Wasabi](https://wasabi.com/cloud-storage-pricing/) (mixed reviews, especially re: pricing)
+- [Wasabi](https://wasabi.com/cloud-storage-pricing/) (mixed reviews, especially re: unpredictable pricing, but I've never tried)
 - ...any service with a fully S3 (or OpenStack Swift) compatible API
 
 ## References
@@ -104,7 +104,7 @@ RAILS_ENV=production ./bin/tootctl media usage
 
 #### Delete local files
 
-***ONLY ONCE YOU'RE SURE EVERYTHING IS WHERE IT SHOULD BE, AND NEW MEDIA ISN'T STILL BEING SAVED HERE!***
+***ONLY ONCE YOU'RE SURE EVERYTHING IS WHERE IT SHOULD BE, AND NEW MEDIA ISN'T STILL BEING SAVED TO AND/OR SERVED FROM HERE!***
 
 ```bash
 cd /home/mastodon/live
