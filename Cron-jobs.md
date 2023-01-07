@@ -1,19 +1,18 @@
 ## Media cleanup
 
-- Runs [`weekly_cleanup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/weekly_cleanup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
-
 ```sh
 0 3 * * 0  bash -c "/home/mastodon/utils/scripts/weekly_cleanup.sh >> /home/mastodon/logs/cron.log 2>&1"
 ```
 
-## Backups
+- Runs [`weekly_cleanup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/weekly_cleanup.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
 
-- Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3:15 AM every day: https://crontab.guru/#0_3_*_*_1
+## Backups
 
 ```sh
 15 3 * * *  bash -c "/home/mastodon/utils/scripts/backup.sh >> /home/mastodon/logs/cron.log 2>&1"
 ```
 
+- Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3:15 AM every day: https://crontab.guru/#0_3_*_*_1
 - Keeps last 5 daily backups, last 4 weekly backups, and all monthly backups (for now) in `$BACKUPS_ROOT/{daily,weekly,monthly}`
 - Optionally syncs backups directory with S3:
   - Install [`s3cmd`](https://s3tools.org/s3cmd) (`apt install s3cmd`) & configure it (`s3cmd --configure`)
