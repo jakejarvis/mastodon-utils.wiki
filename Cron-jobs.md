@@ -10,8 +10,9 @@
 
 - Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3:15 AM every day: https://crontab.guru/#0_3_*_*_1
 - Keeps last 5 daily backups, last 4 weekly backups, and all monthly backups (for now) in `$BACKUPS_ROOT/{daily,weekly,monthly}`
-- Optionally syncs backups directory with S3
-  - Install [`s3cmd`](https://s3tools.org/s3cmd) (`apt install s3cmd`) & configure it: https://www.linode.com/docs/products/storage/object-storage/guides/s3cmd/
+- Optionally syncs backups directory with S3:
+  - Install [`s3cmd`](https://s3tools.org/s3cmd) (`apt install s3cmd`) & configure it (`s3cmd --configure`)
+    - https://www.linode.com/docs/products/storage/object-storage/guides/s3cmd/#configuring-s3cmd
   - Set `BACKUP_S3_BUCKET` to bucket name in `utils/.env`
 
 ```sh
