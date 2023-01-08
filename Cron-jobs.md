@@ -1,7 +1,7 @@
 ## Media cleanup
 
 ```sh
-0 3 * * 0  bash -c "/home/mastodon/utils/scripts/purge.sh >> /home/mastodon/logs/cron.log 2>&1"
+0 3 * * 0  bash -c "/home/mastodon/utils/scripts/purge.sh >> /home/mastodon/logs/cron-purge.log 2>&1"
 ```
 
 - Runs [`purge.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/purge.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
@@ -12,7 +12,7 @@
 ## Backups
 
 ```sh
-15 3 * * *  bash -c "/home/mastodon/utils/scripts/backup.sh >> /home/mastodon/logs/cron.log 2>&1"
+15 3 * * *  bash -c "/home/mastodon/utils/scripts/backup.sh >> /home/mastodon/logs/cron-backup.log 2>&1"
 ```
 
 - Runs [`backup.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/backup.sh) at 3:15 AM every day: https://crontab.guru/#0_3_*_*_*
