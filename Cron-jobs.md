@@ -5,6 +5,9 @@
 ```
 
 - Runs [`purge.sh`](https://github.com/jakejarvis/mastodon-utils/blob/main/scripts/purge.sh) at 3 AM on Sundays: https://crontab.guru/#0_3_*_*_0
+  - Keeps last 14 days of media (images, videos) in posts
+  - Keeps last 90 days of profile media (avatars, headers, etc.)
+  - Keeps last 90 days of link preview cards
 
 ## Backups
 
